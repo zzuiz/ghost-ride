@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GHOST MODE — Hand Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">HAND LAB <span>• GHOST • INVISIBILITY MODE</span></div>
+  <div class="ready">PORTAL READY <b>•</b> PINCH</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="title">A REAL-TIME<br><strong>INVISIBILITY TRICK.</strong></div>
+    <p>Capture your room. Step into frame. Pinch your fingers and disappear.</p>
+    <div class="buttons">
+      <button id="start">START CAMERA</button>
+      <button id="capture" disabled>CAPTURE BACKGROUND</button>
+    </div>
+  </section>
+
+  <section class="stage-wrap">
+    <div class="stage">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="view"></canvas>
+      <div class="reticle tl"></div><div class="reticle tr"></div>
+      <div class="reticle bl"></div><div class="reticle br"></div>
+      <div class="hud top"><span>HAND LAB // GHOST MODE</span><span id="fps">-- FPS</span></div>
+      <div class="hud mid" id="instruction">CAPTURE BACKGROUND → STEP IN → PINCH</div>
+      <div class="hud bottom"><span id="ghostText">GHOST 0%</span><span id="hint">PINCH AGAIN — REAPPEAR</span></div>
+      <div id="center">CAMERA OFF</div>
+    </div>
+
+    <aside>
+      <div class="panel-title">LIVE SYSTEM</div>
+      <div class="row"><span>CAMERA</span><b id="cameraState">OFF</b></div>
+      <div class="row"><span>SEGMENTATION</span><b id="segState">OFF</b></div>
+      <div class="row"><span>HAND TRACKING</span><b id="handState">OFF</b></div>
+      <div class="row"><span>BACKGROUND PLATE</span><b id="plateState">EMPTY</b></div>
+      <div class="row"><span>GESTURE</span><b id="gesture">NONE</b></div>
+      <button id="ghost" disabled>GHOST MODE</button>
+      <small>Everything is processed locally in your browser.</small>
+    </aside>
+  </section>
+
+  <section class="steps">
+    <div><b>01</b><h2>CAPTURE</h2><p>Lock a clean frame of the room.</p></div>
+    <div><b>02</b><h2>PINCH</h2><p>Bring thumb and index finger together.</p></div>
+    <div><b>03</b><h2>DISAPPEAR</h2><p>The person mask is removed from the live image.</p></div>
+  </section>
+</main>
+
+<footer>GHOST MODE • ORIGINAL BROWSER EXPERIMENT</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
